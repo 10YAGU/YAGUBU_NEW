@@ -1,0 +1,282 @@
+/* =========================================================
+   YAGUBU 모바일 배치 — PC 화면 스타일(../style.css) 위에 덮어쓰기
+   · 기능·색상(테마)은 PC와 같고, 배치만 휴대폰에 맞춤
+   · 아래 탭 바로 화면 전환, 입력 창(모달)은 전체 화면
+   ========================================================= */
+
+:root {
+    --m-top: 58px;
+    --m-tab: 62px;
+    --m-safe-t: env(safe-area-inset-top, 0px);
+    --m-safe-b: env(safe-area-inset-bottom, 0px);
+}
+
+html { -webkit-text-size-adjust: 100%; }
+body.m-app {
+    overscroll-behavior-y: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation; /* 두 번 탭 확대 끄기(두 번 탭 = 수정 열기와 겹치지 않게), 두 손가락 확대는 유지 */
+}
+body.m-app.m-modal-open { overflow: hidden; }
+
+/* 탭 전환용: 현재 탭이 아닌 영역 숨김 (mobile.js 가 붙임) */
+.m-app .m-hide { display: none !important; }
+
+/* ── 상단 바 ─────────────────────────────── */
+.m-app .navbar {
+    padding: calc(8px + var(--m-safe-t)) 12px 8px;
+    gap: 8px;
+    min-height: calc(var(--m-top) + var(--m-safe-t));
+}
+.m-app .logo { font-size: 24px; letter-spacing: 1px; }
+.m-app .nav-center,
+.m-app .nav-right > a.nav-link { display: none; }
+.m-app .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+.m-app .login-user {
+    max-width: 110px;
+    font-size: 12px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.m-app .btn-login,
+.m-app .btn-theme-toggle { min-height: 40px; min-width: 40px; }
+
+/* ── 본문 ─────────────────────────────── */
+.m-app .main-content {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: calc(var(--m-top) + var(--m-safe-t) + 12px) 12px calc(var(--m-tab) + var(--m-safe-b) + 24px);
+    min-height: 100vh; /* 내용이 짧은 탭에서 배경 그림이 크게 드러나지 않게 */
+    overflow-x: hidden;
+}
+.m-app .card { padding: 14px; border-radius: 12px; }
+.m-app .card:hover { transform: none; box-shadow: none; }
+.m-app .card-header { flex-wrap: wrap; gap: 8px; }
+.m-app .card-header h3 { font-size: 17px; }
+.m-app .card-header-actions { gap: 8px; }
+
+/* 여러 칸 배치 → 한 칸 */
+/* minmax(0,1fr) + min-width:0 : 칸 안의 넓은 표 때문에 칸이 화면보다 넓어지지 않게(표만 가로 스크롤) */
+.m-app .top-cards,
+.m-app .bottom-cards,
+.m-app .team-blocks,
+.m-app .team-records-wrap {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    min-height: 0;
+    margin: 0 0 12px;
+}
+.m-app .team-intro-card { margin-bottom: 12px; }
+.m-app .team-records-right { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.m-app .top-cards > *,
+.m-app .bottom-cards > *,
+.m-app .team-blocks > *,
+.m-app .team-records-wrap > *,
+.m-app .team-records-right > *,
+.m-app .card { min-width: 0; max-width: 100%; }
+.m-app .slogan-banner { margin: 0 0 12px; }
+.m-app .bottom-cards .season-card { padding: 14px; }
+.m-app .bottom-cards .season-card .card-header h3 { font-size: 17px; }
+
+/* 탭 버튼(시즌·팀 소개·기록지): 한 줄 가로 스크롤 */
+.m-app .season-tabs,
+.m-app .team-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+.m-app .season-tabs::-webkit-scrollbar,
+.m-app .team-tabs::-webkit-scrollbar { display: none; }
+.m-app .tab-btn,
+.m-app .bottom-cards .season-card .tab-btn {
+    flex: none;
+    padding: 10px 14px;
+    font-size: 14px;
+    min-height: 42px;
+}
+.m-app .season-league-bar { flex-wrap: wrap; gap: 8px; }
+.m-app .season-league-select,
+.m-app .bottom-cards .season-card .season-league-select,
+.m-app .gallery-filter-select {
+    min-width: 0;
+    flex: 1;
+    font-size: 16px;
+    min-height: 42px;
+}
+
+/* 표: 가로로 밀어서 보기 (build_mobile.py 가 감쌈) */
+.m-app .m-xscroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+}
+.m-app .m-xscroll > table { min-width: 560px; }
+.m-app .m-xscroll > table.team-rank-table { min-width: 0; }
+.m-app .game-scorecard-body .m-xscroll > table { min-width: 960px; }
+.m-app .schedule-table th,
+.m-app .schedule-table td,
+.m-app .bottom-cards .season-card .schedule-table th,
+.m-app .bottom-cards .season-card .schedule-table td {
+    padding: 10px 8px;
+    font-size: 14px;
+}
+.m-app .history-grid { font-size: 13px; }
+
+/* 기록지: PC 표는 줄마다 칸 너비를 똑같이 나누는 구조(table-layout:fixed)라
+   최소 너비(min-width)가 먹지 않는다 → 선수 칸은 너비(width)를 직접 지정 */
+.m-app .game-batting-table .th-player,
+.m-app .game-batting-table .td-player,
+.m-app .game-pitching-table .th-player,
+.m-app .game-pitching-table .td-player { width: 160px; min-width: 160px; max-width: 160px; }
+.m-app .game-scorecard-body .game-lines-table select,
+.m-app .game-lines-table select { min-width: 0; }
+.m-app .game-scorecard-body .game-batting-table .td-player .game-line-player-select,
+.m-app .game-scorecard-body .game-pitching-table .td-player .game-line-player-select {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    font-size: 16px;
+}
+
+/* 홈 슬로건: PC 글자 크기(최소 28px, 화면 너비 비례)가 휴대폰에서 넘침 */
+.m-app .slogan-text { font-size: clamp(18px, 5.6vw, 28px); word-break: keep-all; }
+
+/* 갤러리·미디어 */
+.m-app .gallery-grid { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.m-app .gallery-full-grid { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 8px; }
+.m-app .media-full-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+.m-app .media-photo-preview img { max-width: 100%; }
+
+/* 목록 날짜 칸 */
+.m-app .community-date,
+.m-app .notice-date,
+.m-app .notice-full-date { min-width: 76px; }
+.m-app .schedule-full-date { min-width: 120px; }
+
+/* 손가락으로 누르기 쉽게 */
+.m-app .btn-notice-add { width: 40px; height: 40px; }
+.m-app .more-link { padding: 8px 4px; }
+
+/* ── 입력 창(모달): 전체 화면 ─────────────────────────────── */
+.m-app .modal { padding: 0; align-items: stretch; }
+.m-app .modal-content,
+.m-app .modal-content.modal-list,
+.m-app .modal-content.modal-list.modal-wide,
+.m-app .modal-content.modal-list.modal-wide.modal-scorecard,
+.m-app .modal-preview .modal-content {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    border: 0;
+    border-radius: 0;
+}
+.m-app .modal-header { padding: calc(8px + var(--m-safe-t)) 10px 8px 14px; }
+.m-app .modal-header h3 { font-size: 17px; }
+.m-app .modal-close { width: 44px; height: 44px; font-size: 28px; }
+.m-app .modal-body { padding: 14px; -webkit-overflow-scrolling: touch; }
+.m-app .modal-footer {
+    flex-wrap: wrap;
+    padding: 10px 14px calc(10px + var(--m-safe-b));
+}
+.m-app .modal-footer > button,
+.m-app .modal-footer > a { flex: 1 1 auto; min-height: 46px; }
+.m-app .form-row-2col { flex-direction: column; gap: 0; }
+.m-app .form-row-2col .form-col { margin-bottom: 16px; }
+
+/* 입력칸 글자 16px: 아이폰에서 입력할 때 화면이 확대되지 않게 */
+.m-app input,
+.m-app select,
+.m-app textarea { font-size: 16px; }
+.m-app .modal-form input[type="text"],
+.m-app .modal-form input[type="date"],
+.m-app .modal-form input[type="time"],
+.m-app .modal-form input[type="number"],
+.m-app .modal-form input[type="password"],
+.m-app .modal-form input[type="email"],
+.m-app .modal-form input[type="tel"],
+.m-app .modal-form select { min-height: 44px; }
+
+/* ── 아래 탭 바 ─────────────────────────────── */
+.m-tabbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 900; /* 입력 창(1000)보다 아래 */
+    height: calc(var(--m-tab) + var(--m-safe-b));
+    padding-bottom: var(--m-safe-b);
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border-subtle);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+.m-tabbar button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-height: 44px;
+    border: 0;
+    background: none;
+    color: var(--text-muted);
+    font: inherit;
+    font-size: 11px;
+    cursor: pointer;
+}
+.m-tabbar .m-ic { font-size: 21px; line-height: 1; filter: grayscale(1); opacity: .75; }
+.m-tabbar button.on { color: var(--accent); font-weight: 800; }
+.m-tabbar button.on .m-ic { filter: none; opacity: 1; }
+
+/* ── 앱 설치 안내 띠 (mobile.js) ─────────────────────────────── */
+.m-install {
+    position: fixed;
+    left: 8px;
+    right: 8px;
+    bottom: calc(var(--m-tab) + var(--m-safe-b) + 8px);
+    z-index: 950;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 10px 10px 12px;
+    border-radius: 14px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--accent);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .45);
+    color: var(--text-primary);
+    max-width: 744px;
+    margin: 0 auto;
+}
+.m-install img { width: 40px; height: 40px; border-radius: 10px; flex: none; }
+.m-install-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; font-size: 13px; line-height: 1.35; }
+.m-install-txt > b { font-size: 14px; color: var(--accent); }
+.m-install-go {
+    flex: none;
+    min-height: 40px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #1a4d2e;
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+}
+.m-install-x {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    background: none;
+    color: var(--text-muted);
+    font-size: 24px;
+    cursor: pointer;
+}
